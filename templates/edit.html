@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактировать студента</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Редактировать студента</h1>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <form method="POST">
+            <div class="form-group">
+                <label for="name">Имя:</label>
+                <input type="text" id="name" name="name" value="{{ student['name'] }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="age">Возраст:</label>
+                <input type="number" id="age" name="age" value="{{ student['age'] }}" min="16" max="100" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="course">Курс:</label>
+                <input type="number" id="course" name="course" value="{{ student['course'] }}" min="1" max="6" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="specialty">Специальность:</label>
+                <input type="text" id="specialty" name="specialty" value="{{ student['specialty'] }}" required>
+            </div>
+            
+            <button type="submit" class="btn btn-success">Сохранить</button>
+            <a href="{{ url_for('index') }}" class="btn">Отмена</a>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Статистика</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Статистика базы данных</h1>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Общее количество студентов</h3>
+                <p class="stat-number">{{ total }}</p>
+            </div>
+            
+            <div class="stat-card">
+                <h3>Средний возраст</h3>
+                <p class="stat-number">{{ avg_age }} лет</p>
+            </div>
+        </div>
+        
+        <div class="stat-section">
+            <h2>Распределение по курсам</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Курс</th>
+                        <th>Количество студентов</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in by_course %}
+                    <tr>
+                        <td>{{ item['course'] }} курс</td>
+                        <td>{{ item['count'] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="stat-section">
+            <h2>Распределение по специальностям</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Специальность</th>
+                        <th>Количество студентов</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in by_specialty %}
+                    <tr>
+                        <td>{{ item['specialty'] }}</td>
+                        <td>{{ item['count'] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <a href="{{ url_for('index') }}" class="btn">Назад к списку</a>
+    </div>
+</body>
+</html>
